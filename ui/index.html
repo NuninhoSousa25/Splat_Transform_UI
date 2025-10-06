@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splat Transform UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Splat Transform</h1>
+      <div class="version-badge" id="version-badge">Loading...</div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="convert">Convert</button>
+      <button class="tab-button" data-tab="cleanup">Clean</button>
+      <button class="tab-button" data-tab="generate">Generate</button>
+    </nav>
+
+    <!-- Tab Content -->
+    <main class="content">
+      <!-- Convert Tab -->
+      <section class="tab-content active" id="convert-tab">
+        <h2>Format Conversion</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>Input File</label>
+            <div class="file-input-group drop-zone" id="convert-drop-zone">
+              <input type="text" id="convert-input" readonly placeholder="Drag & drop file here or browse...">
+              <button id="convert-input-btn">Browse</button>
+            </div>
+            <small>Supported: PLY, Compressed PLY, SPLAT, KSPLAT, SPZ, SOG</small>
+          </div>
+
+          <div class="form-group">
+            <label>Output Format</label>
+            <select id="convert-format">
+              <option value="ply">PLY</option>
+              <option value="compressed-ply">Compressed PLY</option>
+              <option value="csv">CSV</option>
+              <option value="sog">SOG</option>
+              <option value="html">HTML Viewer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Output File</label>
+            <div class="file-input-group">
+              <input type="text" id="convert-output" readonly placeholder="Select output location...">
+              <button id="convert-output-btn">Browse</button>
+            </div>
+          </div>
+
+          <button class="primary-button" id="convert-execute">Convert</button>
+        </div>
+
+        <div class="output-section">
+          <h3>Output</h3>
+          <pre id="convert-output-log"></pre>
+        </div>
+      </section>
+
+      <!-- Clean Tab -->
+      <section class="tab-content" id="cleanup-tab">
+        <h2>Clean & Transform</h2>
+        <div class="form-section">
+          <div class="form-group">
+            <label>Input File</label>
+            <div class="file-input-group">
+              <input type="text" id="clean-input" readonly placeholder="Select input file...">
+              <button id="clean-input-btn">Browse</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Output File</label>
+            <div class="file-input-group">
+              <input type="text" id="clean-output" readonly placeholder="Select output location...">
+              <button id="clean-output-btn">Browse</button>
+            </div>
+          </div>
+
+          <div class="operations-grid">
+            <div class="operation-card">
+              <h4>Filtering</h4>
+              <label class="checkbox-label">
+                <input type="checkbox" id="filter-nan">
+                Filter NaN values
+              </label>
+              <div class="filter-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-box">
+                  Box filter
+                </label>
+                <div class="filter-params" id="box-params" style="display: none;">
+                  <input type="text" id="box-min" placeholder="minX,minY,minZ">
+                  <input type="text" id="box-max" placeholder="maxX,maxY,maxZ">
+                </div>
+              </div>
+              <div class="filter-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-sphere">
+                  Sphere filter
+                </label>
+                <div class="filter-params" id="sphere-params" style="display: none;">
+                  <input type="text" id="sphere-center" placeholder="centerX,centerY,centerZ">
+                  <input type="text" id="sphere-radius" placeholder="radius">
+                </div>
+              </div>
+            </div>
+
+            <div class="operation-card">
+              <h4>Transform</h4>
+              <label>Translation</label>
+              <input type="text" id="translate" placeholder="x,y,z">
+
+              <label>Rotation</label>
+              <input type="text" id="rotate" placeholder="x,y,z (degrees)">
+
+              <label>Scale</label>
+              <input type="text" id="scale" placeholder="x,y,z or uniform">
+            </div>
+          </div>
+
+          <button class="primary-button" id="clean-execute">Apply Operations</button>
+        </div>
+
+        <div class="output-section">
+          <h3>Output</h3>
+          <pre id="clean-output-log"></pre>
+        </div>
+      </section>
+
+      <!-- Generate Tab -->
+      <section class="tab-content" id="generate-tab">
+        <h2>Generate Splats</h2>
+        <div class="generate-layout-center">
+          <div class="generator-details">
+            <div class="form-section">
+              <div class="form-group">
+                <label>Generator Script</label>
+                <div class="file-input-group">
+                  <input type="text" id="gen-script" placeholder="Type path, browse, or paste code below...">
+                  <button id="gen-script-btn">Browse</button>
+                </div>
+                <textarea id="gen-script-area" rows="10" placeholder="Or paste your .mjs generator code here..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Output File</label>
+                <div class="file-input-group">
+                  <input type="text" id="gen-output" placeholder="Type path or browse...">
+                  <button id="gen-output-btn">Browse</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Parameters <small>(Optional: name=value,name=value)</small></label>
+                <textarea id="gen-params" rows="3" placeholder="count=50000,radius=2.0,color=red"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="gen-viewer" checked>
+                  Generate HTML viewer
+                </label>
+              </div>
+
+              <button class="primary-button" id="gen-execute">Generate</button>
+            </div>
+
+            <div class="output-section">
+              <h3>Output</h3>
+              <pre id="gen-output-log"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

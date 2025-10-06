@@ -1,0 +1,72 @@
+{
+  "name": "splat-transform-ui",
+  "version": "2.0.0",
+  "description": "GUI for splat-transform",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder build --win --publish never",
+    "build-portable": "electron-builder build --win portable --publish never"
+  },
+  "keywords": [
+    "splat-transform",
+    "gaussian-splatting",
+    "3d",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.splatransform.ui",
+    "productName": "Splat Transform UI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "node_modules/electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../splat-transform-tool",
+        "to": "splat-transform-tool",
+        "filter": [
+          "bin/**/*",
+          "dist/**/*",
+          "lib/**/*",
+          "package.json",
+          "!node_modules/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signingHashAlgorithms": []
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^38.2.1",
+    "electron-builder": "^24.13.3"
+  }
+}
